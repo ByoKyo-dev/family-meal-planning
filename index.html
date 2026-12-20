@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Family Meal Planner</title>
+  <meta name="description" content="Track what's in the kitchen, see which meals you can make, and remember what you've eaten.">
+  <meta name="theme-color" content="#2f5d46">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Meals">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Family Meals</h1>
+    <p class="subtitle" id="summary"></p>
+  </header>
+
+  <main>
+    <!-- MEALS -->
+    <section id="view-meals" class="view" aria-labelledby="tab-meals">
+      <div class="toolbar">
+        <input type="search" id="meal-search" placeholder="Search meals or ingredients" aria-label="Search meals">
+        <button class="btn ghost" id="surprise-btn" type="button">Surprise me</button>
+      </div>
+      <div class="chips" role="radiogroup" aria-label="Filter meals" id="meal-filter">
+        <button type="button" class="chip active" data-filter="ready" role="radio" aria-checked="true">Ready now <span class="count" id="count-ready"></span></button>
+        <button type="button" class="chip" data-filter="almost" role="radio" aria-checked="false">Missing 1–2 <span class="count" id="count-almost"></span></button>
+        <button type="button" class="chip" data-filter="all" role="radio" aria-checked="false">All meals <span class="count" id="count-all"></span></button>
+      </div>
+      <div id="surprise" class="surprise" hidden></div>
+      <ul id="meal-list" class="cards"></ul>
+      <button class="btn primary wide" id="add-recipe-btn" type="button">+ Add a meal</button>
+    </section>
+
+    <!-- PANTRY -->
+    <section id="view-pantry" class="view" aria-labelledby="tab-pantry" hidden>
+      <form id="pantry-form" class="toolbar" autocomplete="off">
+        <input id="pantry-input" list="ingredient-options" placeholder="Add items, e.g. eggs, milk, rice" aria-label="Add pantry items">
+        <button class="btn primary" type="submit">Add</button>
+      </form>
+      <datalist id="ingredient-options"></datalist>
+      <p class="hint">Separate several items with commas. Salt, pepper, oil and water are assumed.</p>
+      <details class="quick">
+        <summary>Quick add common items</summary>
+        <div class="chips" id="quick-add"></div>
+      </details>
+      <div class="pantry-head">
+        <h2>In the kitchen <span class="count" id="pantry-count"></span></h2>
+        <button class="btn link danger" id="clear-pantry" type="button">Clear all</button>
+      </div>
+      <ul id="pantry-list" class="pantry"></ul>
+      <p class="empty" id="pantry-empty">Nothing here yet. Add what you have and the Meals tab will show what you can make.</p>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="view-history" class="view" aria-labelledby="tab-history" hidden>
+      <form id="history-form" class="card log-form" autocomplete="off">
+        <h2>Log a meal</h2>
+        <label>Meal
+          <input id="history-meal" list="meal-options" required placeholder="What did you have?">
+        </label>
+        <datalist id="meal-options"></datalist>
+        <label>Date
+          <input id="history-date" type="date" required>
+        </label>
+        <label>Note <span class="muted">(optional)</span>
+          <input id="history-note" placeholder="e.g. kids loved it">
+        </label>
+        <button class="btn primary" type="submit">Save</button>
+      </form>
+      <div id="stats" class="stats"></div>
+      <div id="history-list"></div>
+      <p class="empty" id="history-empty">No meals logged yet. Tap “We made this” on a meal, or log one above.</p>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="view-more" class="view" aria-labelledby="tab-more" hidden>
+      <div class="card">
+        <h2>Share between phones</h2>
+        <p>Your data is saved on this device. To copy it to another family member's phone, export a backup here and import it there.</p>
+        <div class="row">
+          <button class="btn primary" id="export-btn" type="button">Export backup</button>
+          <label class="btn ghost file">Import backup<input type="file" id="import-file" accept="application/json,.json" hidden></label>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Install on your phone</h2>
+        <p>On iPhone, open this page in Safari, tap Share, then “Add to Home Screen”. On Android, open the browser menu and tap “Install app”. It works offline after that.</p>
+      </div>
+      <div class="card">
+        <h2>Start over</h2>
+        <p>Restore the starter meals, or wipe everything.</p>
+        <div class="row">
+          <button class="btn ghost" id="restore-recipes" type="button">Restore starter meals</button>
+          <button class="btn danger" id="reset-all" type="button">Erase all data</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar" role="tablist" aria-label="Sections">
+    <button role="tab" id="tab-meals" data-view="meals" aria-selected="true"><span aria-hidden="true">🍽️</span>Meals</button>
+    <button role="tab" id="tab-pantry" data-view="pantry" aria-selected="false"><span aria-hidden="true">🧺</span>Pantry</button>
+    <button role="tab" id="tab-history" data-view="history" aria-selected="false"><span aria-hidden="true">📅</span>History</button>
+    <button role="tab" id="tab-more" data-view="more" aria-selected="false"><span aria-hidden="true">⚙️</span>More</button>
+  </nav>
+
+  <!-- Recipe editor -->
+  <dialog id="recipe-dialog">
+    <form method="dialog" id="recipe-form" autocomplete="off">
+      <h2 id="recipe-dialog-title">Add a meal</h2>
+      <label>Meal name
+        <input id="recipe-name" required placeholder="e.g. Grandma's Casserole">
+      </label>
+      <label>Ingredients <span class="muted">(comma separated)</span>
+        <textarea id="recipe-ingredients" rows="3" required placeholder="chicken breast, rice, broccoli"></textarea>
+      </label>
+      <label>Tags <span class="muted">(optional)</span>
+        <input id="recipe-tags" placeholder="dinner, quick">
+      </label>
+      <div class="row end">
+        <button class="btn link danger" id="recipe-delete" type="button" hidden>Delete</button>
+        <span class="spacer"></span>
+        <button class="btn ghost" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn primary" id="recipe-save" value="save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="recipes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

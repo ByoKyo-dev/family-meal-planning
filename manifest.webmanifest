@@ -1,0 +1,15 @@
+{
+  "name": "Family Meal Planner",
+  "short_name": "Meals",
+  "description": "Track what's in the kitchen, see which meals you can make, and remember what you've eaten.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f3ec",
+  "theme_color": "#2f5d46",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
