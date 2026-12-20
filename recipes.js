@@ -1,0 +1,53 @@
+// Starter meals. Ingredient names only, no amounts or instructions.
+// Pantry basics like salt, pepper, oil and water are assumed and left out.
+// Everything here can be edited or deleted in the app.
+window.STARTER_RECIPES = [
+  { name: "Spaghetti with Meat Sauce", tags: ["dinner", "pasta"], ingredients: ["spaghetti", "ground beef", "pasta sauce", "onion", "garlic"] },
+  { name: "Chicken Stir-Fry", tags: ["dinner"], ingredients: ["chicken breast", "rice", "broccoli", "bell pepper", "soy sauce", "garlic"] },
+  { name: "Tacos", tags: ["dinner"], ingredients: ["tortillas", "ground beef", "cheese", "lettuce", "tomato", "salsa"] },
+  { name: "Grilled Cheese & Tomato Soup", tags: ["lunch"], ingredients: ["bread", "cheese", "butter", "tomato soup"] },
+  { name: "Breakfast Burritos", tags: ["breakfast"], ingredients: ["tortillas", "eggs", "cheese", "potatoes", "salsa"] },
+  { name: "Pancakes", tags: ["breakfast"], ingredients: ["flour", "eggs", "milk", "butter", "sugar", "baking powder"] },
+  { name: "Scrambled Eggs & Toast", tags: ["breakfast"], ingredients: ["eggs", "bread", "butter"] },
+  { name: "French Toast", tags: ["breakfast"], ingredients: ["bread", "eggs", "milk", "cinnamon", "butter"] },
+  { name: "Chicken Quesadillas", tags: ["dinner", "lunch"], ingredients: ["tortillas", "chicken breast", "cheese", "bell pepper", "onion"] },
+  { name: "Mac and Cheese", tags: ["dinner", "pasta"], ingredients: ["macaroni", "cheese", "milk", "butter"] },
+  { name: "Fried Rice", tags: ["dinner"], ingredients: ["rice", "eggs", "frozen peas", "carrot", "soy sauce", "green onion"] },
+  { name: "Chili", tags: ["dinner"], ingredients: ["ground beef", "kidney beans", "canned tomatoes", "onion", "chili powder"] },
+  { name: "Baked Chicken & Potatoes", tags: ["dinner"], ingredients: ["chicken thighs", "potatoes", "garlic", "onion"] },
+  { name: "Chicken Caesar Salad", tags: ["lunch", "dinner"], ingredients: ["chicken breast", "lettuce", "parmesan", "croutons", "caesar dressing"] },
+  { name: "BLT Sandwiches", tags: ["lunch"], ingredients: ["bread", "bacon", "lettuce", "tomato", "mayonnaise"] },
+  { name: "Turkey Sandwiches", tags: ["lunch"], ingredients: ["bread", "turkey", "cheese", "lettuce", "mayonnaise"] },
+  { name: "Homemade Pizza", tags: ["dinner"], ingredients: ["pizza dough", "pasta sauce", "mozzarella", "pepperoni"] },
+  { name: "Beef & Broccoli", tags: ["dinner"], ingredients: ["beef", "broccoli", "rice", "soy sauce", "garlic", "brown sugar"] },
+  { name: "Chicken Noodle Soup", tags: ["dinner", "soup"], ingredients: ["chicken breast", "egg noodles", "carrot", "celery", "onion", "chicken broth"] },
+  { name: "Shrimp Scampi", tags: ["dinner", "pasta"], ingredients: ["shrimp", "spaghetti", "garlic", "butter", "lemon"] },
+  { name: "Baked Salmon & Rice", tags: ["dinner"], ingredients: ["salmon", "rice", "lemon", "green beans"] },
+  { name: "Hamburgers", tags: ["dinner"], ingredients: ["ground beef", "hamburger buns", "cheese", "lettuce", "tomato", "onion"] },
+  { name: "Hot Dogs", tags: ["lunch", "dinner"], ingredients: ["hot dogs", "hot dog buns", "ketchup", "mustard"] },
+  { name: "Sloppy Joes", tags: ["dinner"], ingredients: ["ground beef", "hamburger buns", "ketchup", "onion", "brown sugar"] },
+  { name: "Spaghetti Carbonara", tags: ["dinner", "pasta"], ingredients: ["spaghetti", "bacon", "eggs", "parmesan"] },
+  { name: "Veggie Omelette", tags: ["breakfast"], ingredients: ["eggs", "cheese", "bell pepper", "onion", "spinach"] },
+  { name: "Oatmeal with Fruit", tags: ["breakfast"], ingredients: ["oats", "milk", "banana", "brown sugar"] },
+  { name: "Yogurt Parfaits", tags: ["breakfast", "snack"], ingredients: ["yogurt", "granola", "berries"] },
+  { name: "Peanut Butter & Jelly", tags: ["lunch"], ingredients: ["bread", "peanut butter", "jelly"] },
+  { name: "Black Bean Burrito Bowls", tags: ["dinner"], ingredients: ["rice", "black beans", "corn", "salsa", "cheese", "avocado"] },
+  { name: "Chicken Alfredo", tags: ["dinner", "pasta"], ingredients: ["fettuccine", "chicken breast", "heavy cream", "parmesan", "butter", "garlic"] },
+  { name: "Pork Chops & Applesauce", tags: ["dinner"], ingredients: ["pork chops", "applesauce", "potatoes", "green beans"] },
+  { name: "Sausage & Peppers", tags: ["dinner"], ingredients: ["italian sausage", "bell pepper", "onion", "hoagie rolls"] },
+  { name: "Nachos", tags: ["snack", "dinner"], ingredients: ["tortilla chips", "cheese", "black beans", "salsa", "sour cream"] },
+  { name: "Egg Salad Sandwiches", tags: ["lunch"], ingredients: ["eggs", "mayonnaise", "mustard", "bread"] },
+  { name: "Tuna Melts", tags: ["lunch"], ingredients: ["canned tuna", "mayonnaise", "bread", "cheese"] },
+  { name: "Baked Potatoes", tags: ["dinner"], ingredients: ["potatoes", "butter", "sour cream", "cheese", "bacon"] },
+  { name: "Teriyaki Chicken", tags: ["dinner"], ingredients: ["chicken thighs", "teriyaki sauce", "rice", "broccoli"] },
+  { name: "Lentil Soup", tags: ["dinner", "soup"], ingredients: ["lentils", "carrot", "celery", "onion", "canned tomatoes", "vegetable broth"] },
+  { name: "Ramen Upgrade", tags: ["lunch"], ingredients: ["ramen noodles", "eggs", "green onion", "frozen peas"] },
+];
+
+// Quick-add suggestions on the Pantry screen.
+window.COMMON_ITEMS = [
+  "eggs", "milk", "butter", "cheese", "bread", "rice", "spaghetti", "chicken breast",
+  "ground beef", "onion", "garlic", "potatoes", "tomato", "lettuce", "tortillas",
+  "pasta sauce", "carrot", "broccoli", "bell pepper", "flour", "sugar", "soy sauce",
+  "bacon", "canned tuna", "black beans", "salsa", "yogurt", "banana",
+];
